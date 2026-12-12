@@ -238,6 +238,7 @@ jobs:
         run: |
           set -euo pipefail
           APK=ntsc-android/app/build/outputs/apk/debug/app-debug.apk
+          mkdir -p output
           test -s "$APK"
           "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging "$APK" | grep -q "package: name='com.realvhscam.baoaka06' versionCode='13' versionName='2.0.0'"
           unzip -l "$APK" | grep -q 'lib/arm64-v8a/libntscrt_android.so'
