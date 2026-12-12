@@ -18,8 +18,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout RVHS source
-        uses: actions/checkout@v4
+      - name: Checkout RVHS source (SHA-256 object format)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --object-format=sha256
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git fetch --depth 1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
