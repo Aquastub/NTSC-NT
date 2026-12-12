@@ -150,6 +150,13 @@ jobs:
           grep -q 'private fun persistNtscrtLookStates()' ntsc-android/app/src/main/java/com/ntscandroid/app/MainActivity.kt
           grep -q 'ntscrtUpdateExecutor.shutdown()' ntsc-android/app/src/main/java/com/ntscandroid/app/MainActivity.kt
 
+      - name: Apply RVHS 1.9 NightShot and version patch
+        run: |
+          python3 -m py_compile rvhs-1.9/apply.py
+          python3 rvhs-1.9/apply.py
+          grep -q 'versionName = "1.9"' ntsc-android/app/build.gradle.kts
+          grep -q 'versionCode = 12' ntsc-android/app/build.gradle.kts
+
       - name: Fetch pinned librashader runtime
         run: bash "$NTSCRT_DIR/port/fetch-librashader.sh"
 
