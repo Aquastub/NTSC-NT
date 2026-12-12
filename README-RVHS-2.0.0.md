@@ -1,9 +1,9 @@
-# RVHS 2.0.0
+# NTSC-NT 2.0.0
 
-This is the unified Android application source after integrating the Beta camera pipeline and all RVHS updates through 2.0.0.
+This is the unified Android application source after integrating the Beta camera pipeline and all NTSC-NT updates through 2.0.0.
 
-The project contains one Android application and uses the original package ID:
-`com.realvhscam.baoaka06`
+The project contains one Android application and uses the application ID:
+`com.aquastub.ntscnt`
 
 Version: 2.0.0 (versionCode 13)
 
