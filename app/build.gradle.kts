@@ -8,7 +8,7 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.realvhscam.baoaka06"
+        applicationId = "com.aquastub.ntscnt"
         minSdk = 29
         targetSdk = 34
         versionCode = 13
