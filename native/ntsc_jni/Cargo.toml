@@ -1,0 +1,11 @@
+[package]
+name = "ntsc_jni"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+ntsc-rs = { path = "../ntscrs" }
+jni = "0.21"

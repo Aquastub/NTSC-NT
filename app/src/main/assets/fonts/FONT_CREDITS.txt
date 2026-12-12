@@ -1,0 +1,5 @@
+VCR OSD Mono
+Designed by Riciery Leal (MrManet).
+Original font file: VCR_OSD_MONO_1.001.ttf
+Source page: https://www.dafont.com/vcr-osd-mono.font
+DaFont lists the font as “100% Free”. The OSD in NTSC Cam Beta 1.2 uses this typeface for the on-preview tape display.
