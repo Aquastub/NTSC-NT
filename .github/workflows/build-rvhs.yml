@@ -1,4 +1,4 @@
-name: Build RVHS 2.0.0
+name: Build NTSC-NT 2.0.0
 
 on:
   push:
@@ -19,7 +19,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout RVHS source (SHA-256 object format)
+      - name: Checkout NTSC-NT source (SHA-256 object format)
         shell: bash
         run: |
           set -euo pipefail
@@ -118,28 +118,28 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Build RVHS 2.0.0 APK
+      - name: Build NTSC-NT 2.0.0 APK
         run: gradle assembleDebug --no-daemon
 
-      - name: Verify and stage RVHS 2.0.0 APK
+      - name: Verify and stage NTSC-NT 2.0.0 APK
         shell: bash
         run: |
           set -euo pipefail
           APK=app/build/outputs/apk/debug/app-debug.apk
           mkdir -p output
           test -s "$APK"
-          "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging "$APK" | grep -q "package: name='com.realvhscam.baoaka06' versionCode='13' versionName='2.0.0'"
+          "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging "$APK" | grep -q "package: name='com.aquastub.ntscnt' versionCode='13' versionName='2.0.0'"
           unzip -l "$APK" | grep -q 'lib/arm64-v8a/libntscrt_android.so'
           unzip -l "$APK" | grep -q 'lib/arm64-v8a/libc++_shared.so'
           unzip -l "$APK" | grep -q 'assets/ntscrt/presets/Clean VHS.json'
           "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify "$APK"
-          cp "$APK" output/RVHS-2.0.0.apk
-          sha256sum output/RVHS-2.0.0.apk > output/SHA256SUMS.txt
+          cp "$APK" output/NTSC-NT-2.0.0.apk
+          sha256sum output/NTSC-NT-2.0.0.apk > output/SHA256SUMS.txt
 
-      - name: Upload the RVHS 2.0.0 APK
+      - name: Upload the NTSC-NT 2.0.0 APK
         uses: actions/upload-artifact@v4
         with:
-          name: RVHS-2.0.0
+          name: NTSC-NT-2.0.0
           path: output/*
           if-no-files-found: error
           retention-days: 14
