@@ -19,3 +19,5 @@ The GitHub Actions workflow builds the bundled NTSC engine and the NTSCRT 0.30.3
 The NTSCRT engine source and its pinned shader dependencies are fetched at build time. The Android JNI bridge and all RVHS application code are stored in this repository.
 
 The only published build artifact is `RVHS-2.0.0.apk`.
+
+The GitHub Actions build is triggered by changes to the app, native engine, Gradle configuration, or this README.
