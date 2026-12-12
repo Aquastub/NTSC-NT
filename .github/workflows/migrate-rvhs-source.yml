@@ -14,11 +14,16 @@ jobs:
   flatten:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          fetch-depth: 0
+      - name: Check out repository (SHA-256 object format)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --object-format=sha256
+          git remote add origin "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git"
+          git fetch --no-tags origin main
+          git checkout -B main FETCH_HEAD
 
       - name: Download the verified RVHS 2.0.0 source artifact
         env:
