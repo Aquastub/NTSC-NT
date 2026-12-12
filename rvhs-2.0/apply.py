@@ -109,8 +109,16 @@ def replace_function(src: str, signature: str, replacement: str, label: str) -> 
 
 # Version stays an in-place update of the genuine RVHS package.
 g = GRADLE.read_text()
-g = once(g, "versionCode = 12", "versionCode = 13", "version code")
-g = once(g, 'versionName = "1.9"', 'versionName = "2.0.0"', "version name")
+# The 1.9 Gradle template can vary in whitespace or trailing comments.
+import re
+if not re.search(r"\bversionCode\s*=\s*13\b", g):
+    g, version_code_changes = re.subn(r"(\bversionCode\s*=\s*)12\b", r"\g<1>13", g, count=1)
+    if version_code_changes != 1:
+        raise SystemExit("RVHS 2.0.0 patch point missing: version code (expected 12; found: " + repr(re.findall(r"versionCode\s*=\s*[^\s,}]+", g)) + ")")
+if not re.search(r'versionName\s*=\s*"2\.0\.0"', g):
+    g, version_name_changes = re.subn(r'(versionName\s*=\s*)"1\.9"', r'\g<1>"2.0.0"', g, count=1)
+    if version_name_changes != 1:
+        raise SystemExit("RVHS 2.0.0 patch point missing: version name")
 if 'applicationId = "com.realvhscam.baoaka06"' not in g:
     raise SystemExit("Unexpected package id; refusing to build a different app")
 GRADLE.write_text(g)
